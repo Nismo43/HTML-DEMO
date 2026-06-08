@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure HTML Demo – No CSS</title>
+  <!-- No CSS – browser defaults only -->
+</head>
+<body>
+
+  <header>
+    <h1>📄 Pure HTML5 Demo (No CSS)</h1>
+    <p>This page uses only HTML – no styles, no classes, no inline CSS. All appearance comes from your browser's default styles.</p>
+  </header>
+
+  <nav>
+    <a href="#semantic">Semantic Tags</a> |
+    <a href="#form">Interactive Form</a> |
+    <a href="#table">Data Table</a> |
+    <a href="#media">Media Elements</a>
+  </nav>
+
+  <hr>
+
+  <main>
+    <!-- Section 1: Semantic HTML -->
+    <section id="semantic">
+      <h2>🏷️ Semantic HTML5 Tags</h2>
+      <article>
+        <h3>&lt;article&gt; – Independent content</h3>
+        <p>This is an article element. It should make sense on its own, even without any styling.</p>
+      </article>
+      <aside>
+        <strong>&lt;aside&gt;</strong> – Sidebar / related information. Example: "HTML5 introduces many semantic elements to improve accessibility and SEO."
+      </aside>
+      <details>
+        <summary><strong>&lt;details&gt; & &lt;summary&gt;</strong> – Click to expand</summary>
+        <p>Details element can hide extra information until the user wants to see it. This is pure HTML behavior.</p>
+      </details>
+    </section>
+
+    <hr>
+
+    <!-- Section 2: Interactive Form -->
+    <section id="form">
+      <h2>📝 Interactive HTML Form (no CSS)</h2>
+      <form action="#" method="post">
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" placeholder="e.g., John Doe" required>
+        <br><br>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        <br><br>
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+          <option>United Kingdom</option>
+          <option>USA</option>
+          <option>Canada</option>
+          <option>Australia</option>
+        </select>
+        <br><br>
+
+        <label for="message">Message:</label><br>
+        <textarea id="message" rows="4" cols="50" placeholder="Your feedback..."></textarea>
+        <br><br>
+
+        <button type="submit">✉️ Submit (HTML only)</button>
+      </form>
+      <p><small>Note: This form uses only HTML – no backend processing. It demonstrates form elements and attributes like <code>required</code>, <code>placeholder</code>, etc.</small></p>
+    </section>
+
+    <hr>
+
+    <!-- Section 3: HTML Table -->
+    <section id="table">
+      <h2>📊 HTML Table – Sample Data</h2>
+      <table>
+        <thead>
+          <tr><th>Technology</th><th>Purpose</th><th>Level</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML</td><td>Structure</td><td>Advanced</td></tr>
+          <tr><td>CSS</td><td>Styling</td><td>Advanced</td></tr>
+          <tr><td>Bootstrap</td><td>Responsive Framework</td><td>Intermediate</td></tr>
+          <tr><td>JavaScript</td><td>Interactivity</td><td>Intermediate</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- Section 4: Media Elements (no CSS) -->
+    <section id="media">
+      <h2>🖼️ HTML Media Elements</h2>
+      <figure>
+        <img src="https://www.w3.org/html/logo/downloads/HTML5_Badge_512.png" alt="HTML5 Logo" width="100" height="100">
+        <figcaption>HTML5 Logo (image from web – works without CSS)</figcaption>
+      </figure>
+      <audio controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <p><small>Audio example (plays if network allows).</small></p>
+    </section>
+
+    <hr>
+
+    <!-- Additional pure HTML elements -->
+    <section>
+      <h2>📌 Other Semantic Elements</h2>
+      <blockquote>
+        <p>"HTML is the foundation of all web pages. Without it, the web wouldn't exist."</p>
+        <footer>— W3C</footer>
+      </blockquote>
+
+      <h3>Unordered List</h3>
+      <ul>
+        <li>Semantic tags improve accessibility</li>
+        <li>Forms capture user input</li>
+        <li>Tables display tabular data</li>
+      </ul>
+
+      <h3>Ordered List</h3>
+      <ol>
+        <li>Learn HTML</li>
+        <li>Add CSS (not in this demo)</li>
+        <li>Enhance with JavaScript</li>
+      </ol>
+
+      <h3>Definition List</h3>
+      <dl>
+        <dt>HTML</dt>
+        <dd>HyperText Markup Language</dd>
+        <dt>CSS</dt>
+        <dd>Cascading Style Sheets</dd>
+      </dl>
+    </section>
+  </main>
+
+  <hr>
+  <footer>
+    <p>Pure HTML5 Demo – completely unstyled, showing raw semantic structure.<br>
+    Part of CET138 Full Stack ePortfolio | Samrat Bimali</p>
+    <p><a href="../index.html">← Back to main portfolio</a></p>
+  </footer>
+
+</body>
+</html>

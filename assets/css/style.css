@@ -1,0 +1,221 @@
+/* ========== GLOBAL STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #eef2f5;
+  color: #1e293b;
+  scroll-behavior: smooth;
+}
+
+/* Hero section */
+.hero-section {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: white;
+  padding: 2rem 1.5rem;
+  border-radius: 0 0 2rem 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Profile picture */
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+/* Live clock */
+.live-clock-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(4px);
+  border-radius: 2rem;
+  padding: 0.6rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+.live-clock-card:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.02);
+}
+
+/* Section cards (with visible borders) */
+.section-card {
+  background: #f9fbfd;
+  border-radius: 1.75rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  border: 1px solid #cbd5e1;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.section-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+}
+
+/* Card header */
+.card-header-custom {
+  padding: 1.25rem 1.8rem;
+  border-bottom: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-header-custom h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  background: linear-gradient(120deg, #0f172a, #2d3a5e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Card body */
+.card-body-custom {
+  padding: 1.6rem 1.8rem;
+}
+
+/* Demo box (accent border) */
+.demo-box {
+  background: #ffffff;
+  border-left: 5px solid #3b82f6;
+  border-radius: 1.2rem;
+  padding: 1.2rem;
+  margin-top: 1.2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* Code snippets */
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 1rem;
+  overflow-x: auto;
+}
+
+/* Footer */
+footer {
+  background: #e2e8f0;
+  border-radius: 2rem 2rem 0 0;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+/* Green clickable badges */
+span.custom-badge.badge-clickable {
+  background-color: #10b981 !important;
+  color: white !important;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+span.custom-badge.badge-clickable:hover {
+  background-color: #059669 !important;
+  transform: translateY(-2px);
+}
+
+/* Toast notification */
+.toast-notif {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  z-index: 999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-header-custom h2 {
+    font-size: 1.35rem;
+  }
+  .card-body-custom {
+    padding: 1.2rem;
+  }
+  .profile-img {
+    width: 80px;
+    height: 80px;
+  }
+  span.custom-badge.badge-clickable {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Custom PDF button colors */
+.btn-outline-custom-fullstack {
+  color: #3b82f6;
+  border-color: #3b82f6;
+}
+.btn-outline-custom-fullstack:hover {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-outline-custom-html {
+  color: #e34c26;
+  border-color: #e34c26;
+}
+.btn-outline-custom-html:hover {
+  background-color: #e34c26;
+  color: white;
+}
+
+.btn-outline-custom-css {
+  color: #2965f1;
+  border-color: #2965f1;
+}
+.btn-outline-custom-css:hover {
+  background-color: #2965f1;
+  color: white;
+}
+
+.btn-outline-custom-bootstrap {
+  color: #7a57b0;
+  border-color: #7952b3;
+}
+.btn-outline-custom-bootstrap:hover {
+  background-color: #7952b3;
+  color: rgb(0, 0, 0);
+}
+
+.btn-outline-custom-js {
+  color: #f7df1e;
+  border-color: #f7df1e;
+}
+.btn-outline-custom-js:hover {
+  background-color: #f7df1e;
+  color: #1e293b;
+}

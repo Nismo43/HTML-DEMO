@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samrat Bimali | Full Stack ePortfolio</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f5;
+      color: #1e293b;
+      scroll-behavior: smooth;
+    }
+    /* Hero section */
+    .hero-section {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+      padding: 2rem 1.5rem;
+      border-radius: 0 0 2rem 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .profile-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .profile-img:hover { transform: scale(1.05); }
+    .live-clock-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 0.6rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+    }
+    .live-clock-card:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.02);
+    }
+    /* Section cards with visible borders */
+    .section-card {
+      background: #f9fbfd;
+      border-radius: 1.75rem;
+      margin-bottom: 2rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #cbd5e1;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .card-header-custom {
+      padding: 1.25rem 1.8rem;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header-custom h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0;
+      background: linear-gradient(120deg, #0f172a, #2d3a5e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .card-body-custom { padding: 1.6rem 1.8rem; }
+    .demo-box {
+      background: #ffffff;
+      border-left: 5px solid #3b82f6;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 1rem;
+      overflow-x: auto;
+    }
+    footer {
+      background: #e2e8f0;
+      border-radius: 2rem 2rem 0 0;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #1e293b;
+    }
+    /* Green clickable badges (scroll) */
+    span.custom-badge.badge-clickable {
+      background-color: #10b981 !important;
+      color: white !important;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    span.custom-badge.badge-clickable:hover {
+      background-color: #059669 !important;
+      transform: translateY(-2px);
+    }
+    /* Custom PDF button colours (each topic a different brand colour) */
+    .btn-pdf-fullstack {
+      background-color: #3b82f6;
+      border-color: #3b82f6;
+      color: white;
+    }
+    .btn-pdf-fullstack:hover {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: white;
+    }
+    .btn-pdf-html {
+      background-color: #e34c26;
+      border-color: #e34c26;
+      color: white;
+    }
+    .btn-pdf-html:hover {
+      background-color: #c2410c;
+      border-color: #c2410c;
+      color: white;
+    }
+    .btn-pdf-css {
+      background-color: #2965f1;
+      border-color: #2965f1;
+      color: white;
+    }
+    .btn-pdf-css:hover {
+      background-color: #1e40af;
+      border-color: #1e40af;
+      color: white;
+    }
+    .btn-pdf-bootstrap {
+      background-color: #7952b3;
+      border-color: #7952b3;
+      color: white;
+    }
+    .btn-pdf-bootstrap:hover {
+      background-color: #5b3c8f;
+      border-color: #5b3c8f;
+      color: white;
+    }
+    .btn-pdf-js {
+      background-color: #f7df1e;
+      border-color: #f7df1e;
+      color: #1e293b;
+    }
+    .btn-pdf-js:hover {
+      background-color: #e5c100;
+      border-color: #e5c100;
+      color: #0f172a;
+    }
+    .toast-notif {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      z-index: 999;
+    }
+    @media (max-width: 768px) {
+      .card-header-custom h2 { font-size: 1.35rem; }
+      .card-body-custom { padding: 1.2rem; }
+      .profile-img { width: 80px; height: 80px; }
+      span.custom-badge.badge-clickable { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-lg px-3 px-md-4 py-2">
+  <!-- HERO SECTION -->
+  <div class="hero-section text-center">
+    <div class="profile-wrapper">
+      <img src="profile.png" alt="Samrat Bimali" class="profile-img">
+    </div>
+    <h1 class="display-5 fw-bold mt-3">Samrat Bimali</h1>
+    <p class="lead fs-5 opacity-90">Junior Full Stack Developer | CET138 ePortfolio</p>
+    <div class="live-clock-card mx-auto mt-3">
+      <i class="far fa-clock fa-fw"></i>
+      <span id="liveClock">--:--:--</span>
+      <i class="fas fa-globe"></i>
+    </div>
+    <div class="mt-3">
+      <span class="badge custom-badge badge-clickable me-2 p-2" data-target="fullstack"><i class="fas fa-layer-group"></i> Full Stack</span>
+      <span class="badge custom-badge badge-clickable me-2 p-2" data-target="html"><i class="fab fa-html5"></i> HTML5</span>
+      <span class="badge custom-badge badge-clickable me-2 p-2" data-target="css"><i class="fab fa-css3-alt"></i> CSS3</span>
+      <span class="badge custom-badge badge-clickable me-2 p-2" data-target="bootstrap"><i class="fab fa-bootstrap"></i> Bootstrap5</span>
+      <span class="badge custom-badge badge-clickable me-2 p-2" data-target="javascript"><i class="fab fa-js"></i> JavaScript</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: FULL STACK -->
+  <div id="fullstack" class="section-card">
+    <div class="card-header-custom">
+      <i class="fas fa-layer-group fs-2" style="color:#3b82f6;"></i>
+      <h2>📌 1. What is Full Stack Development?</h2>
+    </div>
+    <div class="card-body-custom">
+      <p><strong>Full Stack Development</strong> means building both front‑end (UI/UX) and back‑end (server, database, APIs). A full stack developer manages the entire web application flow.</p>
+      <div class="row mt-3 g-3">
+        <div class="col-md-6"><div class="p-3 bg-light rounded-3"><i class="fas fa-desktop text-primary"></i> <strong>Frontend:</strong> HTML, CSS, JS, Bootstrap</div></div>
+        <div class="col-md-6"><div class="p-3 bg-light rounded-3"><i class="fas fa-server text-primary"></i> <strong>Backend:</strong> Node.js, Python, Databases, APIs</div></div>
+      </div>
+      <div class="demo-box">
+        <i class="fas fa-code-branch"></i> <strong>Working Example:</strong> This ePortfolio integrates all four technologies with a live clock, interactive to‑do list, and responsive layout.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: HTML -->
+  <div id="html" class="section-card">
+    <div class="card-header-custom">
+      <i class="fab fa-html5 fs-2" style="color:#e34c26;"></i>
+      <h2>📄 2. HTML — HyperText Markup Language</h2>
+    </div>
+    <div class="card-body-custom">
+      <p>HTML provides structure using semantic elements. Interactive form demo below.</p>
+      <div class="row">
+        <div class="col-md-7">
+          <div class="border rounded-3 p-3 bg-white">
+            <h5>Live HTML Form Demo</h5>
+            <label for="demoName">Your name:</label>
+            <input type="text" id="demoName" class="form-control" placeholder="e.g., Shreya">
+            <button id="htmlGreetBtn" class="btn btn-primary mt-2">Greet Me</button>
+            <p id="greetOutput" class="mt-2 text-success"></p>
+            <details>
+              <summary>📝 HTML snippet</summary>
+              <pre>&lt;section&gt;&lt;h2&gt;User Interaction&lt;/h2&gt;&lt;input placeholder="Name"&gt;&lt;button&gt;Submit&lt;/button&gt;&lt;/section&gt;</pre>
+            </details>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="p-3 bg-light rounded">
+            <strong>Demonstrates:</strong>
+            <ul><li>Semantic tags</li><li>Form elements</li><li>Accessibility</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CSS -->
+  <div id="css" class="section-card">
+    <div class="card-header-custom">
+      <i class="fab fa-css3-alt fs-2" style="color:#2965f1;"></i>
+      <h2>🎨 3. CSS — Styling & Layout</h2>
+    </div>
+    <div class="card-body-custom">
+      <p>CSS controls colors, responsive grids, animations. Hover effects and toggle button below.</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card shadow-sm border-0">
+            <div class="card-body" style="background: linear-gradient(145deg, #fef9e3, #fff);">
+              <h5><i class="fas fa-palette"></i> Hover Card Effect</h5>
+              <p>Hover to see CSS transition.</p>
+              <div class="progress"><div class="progress-bar bg-info" style="width:70%">CSS</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="bg-dark text-white p-3 rounded-4">
+            <button class="btn btn-outline-light btn-sm" id="colorToggleBtn">✨ Toggle Theme Accent</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-box mt-3">Click "Toggle Theme Accent" to change this box's left border color and background.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: BOOTSTRAP (fixed to match other sections) -->
+  <div id="bootstrap" class="section-card">
+    <div class="card-header-custom">
+      <i class="fab fa-bootstrap fs-2" style="color:#7952b3;"></i>
+      <h2>🧩 4. Bootstrap Framework</h2>
+    </div>
+    <div class="card-body-custom">
+      <p>Bootstrap for responsive grid, components, modal. Grid demo:</p>
+      <div class="row g-2 text-center">
+        <div class="col-12 col-md-4">
+          <div class="bg-primary bg-opacity-25 p-3 rounded">Mobile first</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="bg-success bg-opacity-25 p-3 rounded">Responsive</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="bg-warning bg-opacity-25 p-3 rounded">All devices</div>
+        </div>
+      </div>
+      <button class="btn btn-outline-secondary mt-3" data-bs-toggle="modal" data-bs-target="#bootstrapModal">
+        Launch Modal
+      </button>
+      <div class="modal fade" id="bootstrapModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Bootstrap Modal</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">This modal uses Bootstrap's JS component.</div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-box mt-3">
+        <i class="fab fa-bootstrap"></i> <strong>Explanation:</strong> The grid stacks on mobile, becomes horizontal on tablet/desktop.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: JAVASCRIPT -->
+  <div id="javascript" class="section-card">
+    <div class="card-header-custom">
+      <i class="fab fa-js fs-2" style="color:#f7df1e;"></i>
+      <h2>⚡ 5. JavaScript — Interactivity</h2>
+    </div>
+    <div class="card-body-custom">
+      <p>Live clock and interactive to‑do list (no counter).</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100"><div class="card-body"><h5>Live Clock</h5><div class="bg-light p-2 rounded text-center fw-bold" id="jsLocalClock">--:--:--</div></div></div>
+        </div>
+        <div class="col-md-12">
+          <div class="card"><div class="card-body"><h5>To‑Do List</h5><div class="input-group mb-3"><input type="text" id="todoInput" class="form-control" placeholder="Add task"><button class="btn btn-primary" id="addTodoBtn">Add</button></div><ul id="todoList" class="list-group"><li class="list-group-item d-flex justify-content-between">✨ Interactive demo <i class="fas fa-trash-alt text-danger delete-todo" style="cursor:pointer;"></i></li></ul></div></div>
+        </div>
+      </div>
+      <div class="demo-box mt-3">JavaScript: live clock, to‑do list (add/delete), theme toggle, greeting.</div>
+    </div>
+  </div>
+
+  <!-- ========== DOCUMENTATION SECTION (PDF) with custom coloured buttons ========== -->
+  <div class="section-card">
+    <div class="card-header-custom">
+      <i class="fas fa-file-pdf fs-2" style="color:#dc2626;"></i>
+      <h2>📚 Documentation (PDF)</h2>
+    </div>
+    <div class="card-body-custom">
+      <p>Download detailed write‑ups for each topic in PDF format:</p>
+      <div class="row g-3 text-center">
+        <div class="col-md-4 col-lg-2">
+          <a href="assets/docs/Full_Stack_Development.pdf" class="btn btn-pdf-fullstack w-100" target="_blank">
+            <i class="fas fa-layer-group"></i> Full Stack
+          </a>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <a href="assets/docs/HTML.pdf" class="btn btn-pdf-html w-100" target="_blank">
+            <i class="fab fa-html5"></i> HTML
+          </a>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <a href="assets/docs/CSS.pdf" class="btn btn-pdf-css w-100" target="_blank">
+            <i class="fab fa-css3-alt"></i> CSS
+          </a>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <a href="assets/docs/Bootstrap.pdf" class="btn btn-pdf-bootstrap w-100" target="_blank">
+            <i class="fab fa-bootstrap"></i> Bootstrap
+          </a>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <a href="assets/docs/JavaScript.pdf" class="btn btn-pdf-js w-100" target="_blank">
+            <i class="fab fa-js"></i> JavaScript
+          </a>
+        </div>
+      </div>
+      <div class="demo-box mt-3">
+        <i class="fas fa-download"></i> <strong>Instructions:</strong> Place your own PDF files inside the <code>assets/docs/</code> folder. Make sure the filenames match exactly: <code>Full_Stack_Development.pdf</code>, <code>HTML.pdf</code>, <code>CSS.pdf</code>, <code>Bootstrap.pdf</code>, <code>JavaScript.pdf</code>.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <i class="fas fa-laptop-code"></i> Full Stack Development ePortfolio | HTML5, CSS3, Bootstrap, JavaScript | 2026 — Responsive design & live features.<br>
+    <strong>Samrat Bimali</strong>
+  </footer>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  (function() {
+    // ========== 1. LIVE CLOCK ==========
+    function updateClocks() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const clockElem = document.getElementById('liveClock');
+      const jsClockElem = document.getElementById('jsLocalClock');
+      if (clockElem) clockElem.textContent = timeStr;
+      if (jsClockElem) jsClockElem.textContent = timeStr;
+    }
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    // ========== 2. BADGE SCROLL ==========
+    document.querySelectorAll('.badge-clickable').forEach(badge => {
+      badge.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ========== 3. HTML GREETING ==========
+    const greetBtn = document.getElementById('htmlGreetBtn');
+    const nameInput = document.getElementById('demoName');
+    const greetOutput = document.getElementById('greetOutput');
+    if (greetBtn && nameInput && greetOutput) {
+      greetBtn.addEventListener('click', () => {
+        let name = nameInput.value.trim() || "Guest";
+        greetOutput.innerHTML = `👋 Hello ${escapeHtml(name)}!`;
+      });
+      nameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') greetBtn.click(); });
+    }
+
+    // ========== 4. THEME TOGGLE ==========
+    const toggleBtn = document.getElementById('colorToggleBtn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        document.querySelectorAll('.demo-box').forEach(box => {
+          if (box.style.backgroundColor === 'rgb(255, 241, 229)' || box.style.backgroundColor === '#fff1e5') {
+            box.style.backgroundColor = '';
+            box.style.borderLeftColor = '#3b82f6';
+          } else {
+            box.style.backgroundColor = '#fff1e5';
+            box.style.borderLeftColor = '#f97316';
+          }
+        });
+        showToast('Theme accent toggled');
+      });
+    }
+
+    // ========== 5. TO-DO LIST ==========
+    const todoInput = document.getElementById('todoInput');
+    const addTodoBtn = document.getElementById('addTodoBtn');
+    const todoList = document.getElementById('todoList');
+
+    function createTodoItem(text) {
+      const li = document.createElement('li');
+      li.className = 'list-group-item d-flex justify-content-between align-items-center';
+      li.innerHTML = `<span>${escapeHtml(text)}</span> <i class="fas fa-trash-alt text-danger delete-todo" style="cursor:pointer;"></i>`;
+      li.querySelector('.delete-todo').addEventListener('click', () => { li.remove(); showToast('Task deleted'); });
+      return li;
+    }
+
+    if (addTodoBtn && todoInput && todoList) {
+      addTodoBtn.addEventListener('click', () => {
+        let task = todoInput.value.trim();
+        if (task === "") task = "New task";
+        todoList.appendChild(createTodoItem(task));
+        todoInput.value = "";
+        showToast('Task added');
+      });
+      todoInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addTodoBtn.click(); });
+    }
+
+    document.querySelectorAll('#todoList .delete-todo').forEach(icon => {
+      icon.addEventListener('click', (e) => { e.target.closest('li').remove(); showToast('Task removed'); });
+    });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+    function showToast(msg) {
+      let toast = document.querySelector('.toast-notif');
+      if (toast) toast.remove();
+      toast = document.createElement('div');
+      toast.className = 'toast-notif';
+      toast.innerHTML = `<i class="fas fa-info-circle"></i> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+    }
+  })();
+</script>
+</body>
+</html>
